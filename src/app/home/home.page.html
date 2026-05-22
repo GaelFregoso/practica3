@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Juegos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-fab vertical="bottom" horizontal="end">
+  <ion-fab-button (click)="irNuevoJuego()">
+    <ion-icon name="add"></ion-icon>
+  </ion-fab-button >
+</ion-fab>
+
+<ion-content class= "ion-padding" [fullscreen]="true">
+
+   <ion-refresher slot="fixed" [pullFactor]="0.5" [pullMin]="100" [pullMax]="200" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Juegos</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div id="container">
+    <strong>Ready to create an app?</strong>
+    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  </div>
+
+
+  <ion-list [inset]="true" >
+    
+      @for (juego of juegos(); track juego) {
+        <ion-item-sliding>
+        
+        <ion-item [button]="true">
+        <ion-label>{{ juego.name }}</ion-label>
+        </ion-item>
+        
+            <ion-item-options side="end">
+              <ion-item-option color="danger" (click)="confirmarEliminar(juego)">
+                <ion-icon slot="icon-only" name="trash"></ion-icon>
+              </ion-item-option>
+              <ion-item-option color="primary" (click)="irEditar(juego)">
+                <ion-icon slot="icon-only" name="pencil-sharp"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+      }
+    
+  </ion-list>
+</ion-content>
+
+
+
