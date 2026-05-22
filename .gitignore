@@ -71,4 +71,3 @@ Thumbs.db
 
 # Ocultar credenciales de desarrollo
 src/environments/environment.ts
-src/environments/environment.prod.ts
